@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost of Living in Nigeria: Inflation Impact</title>
+
+  <!-- Google Fonts: Outfit for a premium, modern mathematical feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Phosphor Icons for premium aesthetic -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  
+  <div class="dashboard-wrapper">
+    <!-- Sidebar / Nav -->
+    <nav class="sidebar">
+      <div class="logo">
+        <i class="ph ph-chart-line-up"></i>
+        <span>EconView</span>
+      </div>
+      <ul class="nav-links">
+        <li class="active"><i class="ph ph-squares-four"></i> Overview</li>
+        <li><i class="ph ph-chart-bar"></i> Trends</li>
+        <li><i class="ph ph-globe-hemisphere-west"></i> Comparison</li>
+        <li><i class="ph ph-trend-up"></i> Forecast</li>
+      </ul>
+      <div class="sidebar-bottom">
+        <button id="theme-toggle" class="btn-theme"><i class="ph ph-moon"></i></button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div>
+          <h1>Impact of Inflation on Cost of Living in Nigeria</h1>
+          <p class="subtitle">Comprehensive analysis of CPI, food inflation, and future projections.</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-badge" id="current-date">Updated: 2024</div>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="ph ph-money"></i></div>
+          <div class="kpi-info">
+            <h3>General Inflation (2024 Est.)</h3>
+            <h2 id="kpi-general">30.5% <span class="trend up"><i class="ph ph-arrow-up-right"></i></span></h2>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon food"><i class="ph ph-shopping-cart"></i></div>
+          <div class="kpi-info">
+            <h3>Food Inflation (2024 Est.)</h3>
+            <h2 id="kpi-food">35.2% <span class="trend up"><i class="ph ph-arrow-up-right"></i></span></h2>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon comparative"><i class="ph ph-globe-africa"></i></div>
+          <div class="kpi-info">
+            <h3>vs Sub-Saharan Avg</h3>
+            <h2 id="kpi-compare">+12.4% <span class="trend up warning"><i class="ph ph-warning"></i></span></h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Grid -->
+      <section class="charts-grid">
+        
+        <!-- Chart 1: Food vs General -->
+        <div class="chart-container span-2">
+          <div class="chart-header">
+            <h3>Food Inflation vs General Inflation</h3>
+            <div class="chart-controls">
+              <select id="food-general-year-select" class="premium-select">
+                <option value="recent">Last 5 Years</option>
+                <option value="decade">Last 10 Years</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="foodVsGeneralChart"></canvas>
+          </div>
+          <p class="chart-caption">Food inflation typically outpaces general inflation, disproportionately affecting the cost of living.</p>
+        </div>
+
+        <!-- Chart 2: Monthly Trends -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Monthly Trend (2023-2024)</h3>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="monthlyTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 3: Comparative Analysis -->
+        <div class="chart-container span-2">
+          <div class="chart-header">
+            <h3>Cross-Country Comparison (Annual %)</h3>
+            <div class="chart-controls">
+              <button class="filter-btn active" data-range="10">10Y</button>
+              <button class="filter-btn" data-range="20">20Y</button>
+              <button class="filter-btn" data-range="all">MAX</button>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: AI Forecast -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>5-Year Projection (Forecast)</h3>
+            <span class="badge ai-badge">AI Model</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="forecastChart"></canvas>
+          </div>
+          <p class="chart-caption">Projected trajectory based on 20-year historical moving averages and polynomial regression.</p>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Load Data -->
+  <script src="data.js"></script>
+  <!-- Load App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
